@@ -1,0 +1,503 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "1e0ca90f-e926-4cfb-9fd3-09223818a1a9",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdin",
+     "output_type": "stream",
+     "text": [
+      "Enter A mix of Alpha,Numbers,Special Characters =  abcd123 aryan #$%@\n"
+     ]
+    }
+   ],
+   "source": [
+    "# Task 1 - Count Digits, Letters, and Special Characters\n",
+    "\n",
+    "# Ask the user to enter a string. Count how many letters, digits, and special characters it has.\n",
+    "\n",
+    "# Hint: use isalpha(), isdigit(), and else.\n",
+    "\n",
+    "user_input = input(\"Enter A mix of Alpha,Numbers,Special Characters = \")\n",
+    "alphabet = 0\n",
+    "special_char = 0\n",
+    "number = 0\n",
+    "for b in user_input:\n",
+    "    if b.isalpha():\n",
+    "        alphabet+=1\n",
+    "    elif b.isdigit():\n",
+    "        number+=1\n",
+    "    elif b.isprintable():\n",
+    "        special_char+=1\n",
+    "    else:\n",
+    "        print(\"not found\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "599e834a-4db1-434e-958f-494828b3cbf9",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Alphabet in Total is 9\n",
+      "The Total Number in Your Input is 3\n",
+      "The Total Number of special character is 6\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(f\"Alphabet in Total is {alphabet}\")\n",
+    "print(f\"The Total Number in Your Input is {number}\")\n",
+    "print(f\"The Total Number of special character is {special_char}\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "id": "67071c0f-1e1e-465c-a427-fe46074c8d21",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdin",
+     "output_type": "stream",
+     "text": [
+      "Enter an starting Number  1\n",
+      "Enter an ending Number  35\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "2\n",
+      "6\n",
+      "10\n",
+      "14\n",
+      "18\n",
+      "22\n",
+      "26\n",
+      "30\n",
+      "34\n"
+     ]
+    }
+   ],
+   "source": [
+    "#Task 2: Numbers Divisible by 4 or 6 (But Not Both)\n",
+    "\n",
+    "# Input a range (start, end) and print numbers divisible by 4 or 6 - but not both.\n",
+    "\n",
+    "# Hint: use logical operators and, or, not.\n",
+    "\n",
+    "#Input $\\rightarrow 1, 30$\n",
+    "#Output $\\rightarrow 4, 6, 8, 16, 18, 20, 28, 30$\n",
+    "\n",
+    "a = int(input(\"Enter an starting Number \"))\n",
+    "b = int(input(\"Enter an ending Number \"))\n",
+    "flag = True\n",
+    "\n",
+    "for t in range(a, b+1):\n",
+    "    if t % 2 == 0 and t % 4 == 0:\n",
+    "        continue\n",
+    "    elif t % 4 == 0 or t % 2 == 0:\n",
+    "        print(t)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "id": "d2640b90-50f3-4492-befa-efdbefaaad14",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdin",
+     "output_type": "stream",
+     "text": [
+      "Enter Any Sentence Aryan Kamran123 @#$\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Total number of lower alphabets are = 9\n",
+      "Total number of upper alphabets are = 2\n"
+     ]
+    }
+   ],
+   "source": [
+    "#Task 3: Count Uppercase and Lowercase Letters\n",
+    "\n",
+    "# Count a sentence and count how many characters are uppercase and lowercase.\n",
+    "\n",
+    "# Hint: use isupper() and islower().\n",
+    "\n",
+    "sentence = input(\"Enter Any Sentence\")\n",
+    "lower = 0\n",
+    "upper = 0\n",
+    "for d in sentence:\n",
+    "    if d.islower():\n",
+    "        lower+=1\n",
+    "    elif d.isupper():\n",
+    "        upper+=1\n",
+    "print(f\"Total number of lower alphabets are = {lower}\")\n",
+    "print(f\"Total number of upper alphabets are = {upper}\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "id": "52d9237e-80df-47ce-90d4-a7e60e42310a",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdin",
+     "output_type": "stream",
+     "text": [
+      "Enter a sentence:  skills\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Your final input is sk*lls\n"
+     ]
+    }
+   ],
+   "source": [
+    "#Task 4: Replace Vowels with '*' \n",
+    "\n",
+    "# Ask for a word and print it again, but every vowel (a, e, i, o, u) should be replaced with '*'.\n",
+    "\n",
+    "#Example: education $\\rightarrow$ *d*c*t**n\n",
+    "\n",
+    "user_input = input(\"Enter a sentence: \")\n",
+    "for a in user_input:\n",
+    "    if a == \"a\" or a == \"A\":\n",
+    "        user_input = user_input.replace(a,\"*\")\n",
+    "    if a == \"e\" or a == \"E\":\n",
+    "        user_input = user_input.replace(a,\"*\")\n",
+    "    if a == \"i\" or a == \"I\":\n",
+    "        user_input = user_input.replace(a,\"*\")\n",
+    "    if a == \"o\" or a == \"O\":\n",
+    "        user_input = user_input.replace(a,\"*\")\n",
+    "    if a == \"u\" or a == \"U\":\n",
+    "        user_input = user_input.replace(a,\"*\")\n",
+    "print(f\"Your final input is {user_input}\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 10,
+   "id": "aad50cea-c61b-446a-95c4-536cc64f2987",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdin",
+     "output_type": "stream",
+     "text": [
+      "Enter any string with numbers abcd123\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "abcd123 --> 6\n"
+     ]
+    }
+   ],
+   "source": [
+    "#Task 5: Find Sum of Numbers Entered in a String.\n",
+    "\n",
+    "# 5. Find Sum of Numbers Entered in a String# Input a string that contains letters and numbers mixed (like a1b2c3) and find the sum of those numbers.\n",
+    "\n",
+    "# Example: a1b2c3 $\\rightarrow 6$\n",
+    "\n",
+    "user_input = input(\"Enter any string with numbers\")\n",
+    "sum_1 = 0\n",
+    "# new variable is not used in this implementation\n",
+    "for a in user_input:\n",
+    "    if a.isdigit():\n",
+    "        sum_1 += int(a)\n",
+    "print(f\"{user_input} --> {sum_1}\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 11,
+   "id": "2af80beb-678e-4934-89f3-555f4ca4026b",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdin",
+     "output_type": "stream",
+     "text": [
+      "Enter any sentence:  fruit basket on a table\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "2 words start with a vowel.\n"
+     ]
+    }
+   ],
+   "source": [
+    "#Task 6: Count Words Starting with a Vowel\n",
+    "\n",
+    "# Input a sentence and count how many words begin with a vowel.\n",
+    "\n",
+    "usr = input(\"Enter any sentence: \").split()\n",
+    "vowels = ('a', 'e', 'i', 'o', 'u')\n",
+    "count = 0\n",
+    "\n",
+    "for a in usr:\n",
+    "    if a[0].lower() in vowels:\n",
+    "        count += 1\n",
+    "\n",
+    "print(f\"{count} words start with a vowel.\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 13,
+   "id": "ce4f4601-086d-4834-897b-f2409f9c35ba",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdin",
+     "output_type": "stream",
+     "text": [
+      "Enter Starting Value: 10\n",
+      "Enter Ending Value: 30\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "11\n"
+     ]
+    }
+   ],
+   "source": [
+    "# Task 7 Display Numbers with Sum of Digits Even\n",
+    " \n",
+    "# Ask for a range (start, end) and print only those numbers whose sum of digits is even.\n",
+    "\n",
+    "# Example: Between $10-30 \\rightarrow$ prints numbers like $11$ ($1+1=2$), $13$ ($1+3=4$) etc. \n",
+    "#(Note: The output shown in the code logic snippet is incomplete/incorrect for the full range $10-30$.)\n",
+    "\n",
+    "a = eval(input(\"Enter Starting Value:\"))\n",
+    "b = eval(input(\"Enter Ending Value:\"))\n",
+    "count = 0\n",
+    "lst = 0\n",
+    "\n",
+    "for c in range(a, b+1):\n",
+    "    if a >= 10:\n",
+    "        b = str(c)\n",
+    "        d = list(b)\n",
+    "        l = int(d[0]) + int(d[1])\n",
+    "        if l % 2 == 0:\n",
+    "            print(c)\n",
+    "            break\n",
+    "    else:\n",
+    "        print(\"Please Enter A correct Num\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 15,
+   "id": "94da0d89-a01f-4403-9768-4ec76853e447",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdin",
+     "output_type": "stream",
+     "text": [
+      "Enter a str:  a p p l e\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "a : 1\n",
+      "p : 2\n",
+      "l : 1\n",
+      "e : 1\n"
+     ]
+    }
+   ],
+   "source": [
+    "#Task 8: Character Frequency (Sorted)\n",
+    "\n",
+    "# Task 8 # Input a string and print each unique character with its count, sorted alphabetically. \n",
+    "# Example: banana\n",
+    "\n",
+    "#Example Output Structure\n",
+    "#a: 3 b: 1 n: 2\n",
+    "\n",
+    "st = input(\"Enter a str: \")\n",
+    "st1 = list(st)\n",
+    "done = []\n",
+    "\n",
+    "for a in st1:\n",
+    "    if not a in done:\n",
+    "        if not a == \" \":\n",
+    "            print(f\"{a} : {st1.count(a)}\")\n",
+    "        done.append(a)\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 16,
+   "id": "13a015f7-3feb-43a2-83f7-ef940843ca39",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdin",
+     "output_type": "stream",
+     "text": [
+      "Enter Starting: 5\n",
+      "Enter Ending: 40\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "13\n",
+      "23\n",
+      "30\n",
+      "31\n",
+      "32\n",
+      "33\n",
+      "34\n",
+      "35\n",
+      "36\n",
+      "37\n",
+      "38\n",
+      "39\n"
+     ]
+    }
+   ],
+   "source": [
+    "#Task 9: Numbers Having 3 as a Digit \n",
+    "\n",
+    "#Ask the user for start and end, and print all numbers that contain the digit $3$.\n",
+    "#Example: $1-40 \\rightarrow 3, 13, 23, 30-39$\n",
+    "\n",
+    "starting = eval(input(\"Enter Starting:\"))\n",
+    "ending = eval(input(\"Enter Ending:\"))\n",
+    "\n",
+    "for g in range(starting, ending+1):\n",
+    "    b = str(g)\n",
+    "    c = list(b)\n",
+    "    if \"3\" in c:\n",
+    "        print(g)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 22,
+   "id": "c8688f9a-558e-475c-ae9d-17cae7910a7e",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdin",
+     "output_type": "stream",
+     "text": [
+      "Enter an starting Number 10\n",
+      "Enter an ending Number 100\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "16 30 32 52 56 76 78 92 100 "
+     ]
+    }
+   ],
+   "source": [
+    "## Task 10 –\n",
+    "# 10. Complex Divisibility with Digit Logic\n",
+    "\n",
+    "# Ask the user for two integers: start and end.\n",
+    "\n",
+    "# Using a for loop, print all numbers in that range that satisfy all these conditions:\n",
+    "\n",
+    "# The number is divisible by 4 or 6 (but not both)\n",
+    "# The sum of its digits is odd\n",
+    "# The number is not divisible by 9\n",
+    "# Example:\n",
+    "# Input = start = 10, end = 100\n",
+    "\n",
+    "# Output -> 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84, 88, 92, 96, 100\n",
+    "\n",
+    "a = int(input(\"Enter an starting Number\"))\n",
+    "b = int(input(\"Enter an ending Number\"))\n",
+    "for t in range(a, b+1):\n",
+    "    if t % 6 == 0 and t % 4 == 0:\n",
+    "        continue\n",
+    "    if t % 9 == 0:\n",
+    "        continue\n",
+    "    if t % 4 == 0 or t % 6 == 0:\n",
+    "        b = str(t)\n",
+    "        d = list(b)\n",
+    "        l = int(d[0]) + int(d[1])\n",
+    "        if l % 2 == 1:\n",
+    "            print(t, end=\" \")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "ce12947d-9f8d-4a47-923d-1c296d098339",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "370ba7ec-eec8-48ac-a8ce-e5956342fff7",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.10.6"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
